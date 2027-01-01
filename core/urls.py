@@ -15,6 +15,7 @@ urlpatterns = [
     
     # Submission & Evaluation Routes
     path('submissions/<int:pk>/', views.submission_detail_view, name='submission_detail'),
+    path('submissions/<int:pk>/review/', views.submission_review_view, name='submission_review'),
     path('subjects/<int:pk>/delete/', views.subject_delete_view, name='subject_delete'),
     path('submissions/<int:pk>/delete/', views.submission_delete_view, name='submission_delete'),
 ]

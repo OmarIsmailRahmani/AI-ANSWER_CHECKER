@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.http import JsonResponse
 from .models import Subject, Submission, Evaluation
 from .forms import SubjectForm, StudentSubmissionForm
 from .utils import extract_text_from_file
@@ -136,3 +137,16 @@ def submission_delete_view(request, pk):
         messages.success(request, "Student submission deleted successfully.")
         return redirect('subject_detail', pk=subject_id)
     return redirect('subject_detail', pk=subject_id)
+
+'''
+function to send the ai evaluation as json (needs authentication)
+this is for the javascript , so it can read the score and questions without reloading the page
+'''
+@login_required
+def submission_review_view(request, pk):
+    submission = get_object_or_404(Submission, pk=pk, subject__teacher=request.user)
+    evaluation = get_object_or_404(Evaluation, submission=submission)
+    return JsonResponse({
+        'score': evaluation.score,
+        'questions': evaluation.rubric_data,
+    })
